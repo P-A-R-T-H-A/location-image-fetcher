@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location Image Gallery</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0c0c0e;
+      color: #e2e2e5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, #141418 0%, transparent 100%);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin-bottom: 1.4rem;
+    }
+
+    h1 span { color: #60a5fa; }
+
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.8rem 1.1rem;
+      background: #1e1e26;
+      border: 1px solid #2e2e3a;
+      border-radius: 10px;
+      color: #e2e2e5;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus { border-color: #4f6ef7; }
+    .search-bar input::placeholder { color: #555; }
+
+    .search-bar button {
+      padding: 0.8rem 1.5rem;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .search-bar button:hover { background: #2563eb; }
+    .search-bar button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Main ── */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.875rem;
+      color: #666;
+      min-height: 1.5rem;
+    }
+
+    .status-bar.error { color: #f87171; }
+
+    .cache-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      background: rgba(250, 204, 21, 0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Gallery grid ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1a1a22;
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img { transform: scale(1.03); }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.2rem 1rem 0.9rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .badge-nature {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+
+    .badge-normal {
+      background: rgba(148, 163, 184, 0.15);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .card-sub {
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .confidence {
+      font-size: 0.68rem;
+      color: #555;
+      text-transform: capitalize;
+    }
+
+    /* ── Skeleton ── */
+    .skeleton {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: #1a1a22;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 50%,
+        transparent 100%
+      );
+      animation: shimmer 1.6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to   { transform: translateX(100%);  }
+    }
+
+    /* ── Modal / Lightbox ── */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal.open { display: flex; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-img-wrap {
+      position: relative;
+      max-width: 100%;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      display: block;
+    }
+
+    .modal-info {
+      position: absolute;
+      bottom: -3rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: #888;
+      white-space: nowrap;
+      flex-wrap: wrap;
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ccc;
+      font-size: 1.4rem;
+      line-height: 1;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .modal-close:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .modal-pexels {
+      font-size: 0.75rem;
+      color: #444;
+      text-decoration: none;
+    }
+
+    .modal-pexels:hover { color: #666; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Location <span>Image Gallery</span></h1>
+    <div class="search-bar">
+      <input
+        type="text"
+        id="queryInput"
+        placeholder="Enter a location — iceland, patagonia, sahara…"
+        autocomplete="off"
+        autofocus
+      >
+      <button id="searchBtn">Search</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar" id="statusBar"></div>
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-img-wrap">
+      <img id="modalImg" src="" alt="">
+      <div class="modal-info" id="modalInfo"></div>
+    </div>
+  </div>
+
+  <script>
+    const queryInput = document.getElementById('queryInput');
+    const searchBtn  = document.getElementById('searchBtn');
+    const gallery    = document.getElementById('gallery');
+    const statusBar  = document.getElementById('statusBar');
+    const modal      = document.getElementById('modal');
+    const modalImg   = document.getElementById('modalImg');
+    const modalInfo  = document.getElementById('modalInfo');
+    const modalClose = document.getElementById('modalClose');
+
+    // ── Search ──────────────────────────────────────────────
+    searchBtn.addEventListener('click', doSearch);
+    queryInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    async function doSearch() {
+      const q = queryInput.value.trim();
+      if (!q) return;
+
+      searchBtn.disabled = true;
+      setStatus('');
+      showSkeletons(4);
+
+      try {
+        const res  = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        renderGallery(data);
+      } catch (err) {
+        gallery.innerHTML = '';
+        setStatus(`Error: ${err.message}`, true);
+      } finally {
+        searchBtn.disabled = false;
+      }
+    }
+
+    function setStatus(text, isError = false) {
+      statusBar.innerHTML = text;
+      statusBar.className = 'status-bar' + (isError ? ' error' : '');
+    }
+
+    // ── Skeletons ────────────────────────────────────────────
+    function showSkeletons(n) {
+      gallery.innerHTML = Array(n).fill('<div class="skeleton"></div>').join('');
+    }
+
+    // ── Gallery render ───────────────────────────────────────
+    function renderGallery(data) {
+      if (!data.photos || data.photos.length === 0) {
+        gallery.innerHTML = '';
+        setStatus('No images found for this location.');
+        return;
+      }
+
+      const cacheTag = data.from_cache
+        ? `<span class="cache-pill">&#x21BA; cached</span>`
+        : '';
+
+      setStatus(
+        `${data.photos.length} images for <strong style="color:#ccc">${escHtml(data.query)}</strong> ${cacheTag}`
+      );
+
+      gallery.innerHTML = data.photos.map(p => {
+        const large = p.src.large2x || p.src.large;
+        const isNature = p.is_nature_landscape;
+        return `
+          <div class="card"
+            data-large="${escAttr(large)}"
+            data-alt="${escAttr(p.alt)}"
+            data-nature="${isNature}"
+            data-confidence="${escAttr(p.confidence)}"
+            data-photographer="${escAttr(p.photographer)}"
+            data-pexels-url="${escAttr(p.url)}">
+            <img src="${escAttr(p.src.medium)}" alt="${escAttr(p.alt)}" loading="lazy">
+            <div class="card-overlay">
+              <span class="badge ${isNature ? 'badge-nature' : 'badge-normal'}">
+                ${isNature ? '&#x1F332; Nature Landscape' : '&#x1F3D9; Normal'}
+              </span>
+              <div class="card-sub">
+                <span>${escHtml(p.photographer)}</span>
+                <span class="confidence">&middot; ${escHtml(p.confidence)} confidence</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Delegate card clicks
+    gallery.addEventListener('click', e => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const { large, alt, nature, confidence, photographer, pexelsUrl } = card.dataset;
+      openModal(large, alt, nature === 'true', confidence, photographer, pexelsUrl);
+    });
+
+    // ── Modal ─────────────────────────────────────────────────
+    function openModal(src, alt, isNature, confidence, photographer, pexelsUrl) {
+      modalImg.src = src;
+      modalImg.alt = alt;
+
+      const badge = `<span class="badge ${isNature ? 'badge-nature' : 'badge-normal'}">
+        ${isNature ? '&#x1F332; Nature Landscape' : '&#x1F3D9; Normal'}
+      </span>`;
+
+      modalInfo.innerHTML = `
+        ${badge}
+        <span style="color:#666">&middot; ${escHtml(confidence)} confidence</span>
+        <span style="color:#555">&middot; ${escHtml(photographer)}</span>
+        <a class="modal-pexels" href="${escAttr(pexelsUrl)}" target="_blank" rel="noopener">
+          View on Pexels &#x2197;
+        </a>
+      `;
+
+      modal.classList.add('open');
+      document.addEventListener('keydown', onEsc);
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modalImg.src = '';
+      document.removeEventListener('keydown', onEsc);
+    }
+
+    function onEsc(e) { if (e.key === 'Escape') closeModal(); }
+
+    // Close on backdrop or X button click
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModal();
+    });
+    modalClose.addEventListener('click', closeModal);
+
+    // ── Escaping helpers ──────────────────────────────────────
+    function escHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escAttr(s) {
+      return escHtml(s).replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

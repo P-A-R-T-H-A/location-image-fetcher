@@ -1,0 +1,122 @@
+{
+  "query": "dhaka",
+  "fetched_at": "2026-04-06T17:55:11.037060+00:00",
+  "photos": [
+    {
+      "id": 11576092,
+      "url": "https://www.pexels.com/photo/city-buildings-on-a-foggy-day-11576092/",
+      "src": {
+        "original": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg",
+        "large2x": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "large": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+        "medium": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&h=350",
+        "small": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&h=130",
+        "portrait": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+        "landscape": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "tiny": "https://images.pexels.com/photos/11576092/pexels-photo-11576092.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280"
+      },
+      "alt": "Captivating view of Dhaka's high-rise buildings under a foggy sky, showcasing modern urban architecture.",
+      "photographer": "Ferdous  Hasan",
+      "avg_color": "#9EA8A9",
+      "is_nature_landscape": false,
+      "confidence": "low",
+      "signals": {
+        "alt_score": 0.0,
+        "color_score": -0.1,
+        "combined": -0.03,
+        "nature_keywords": [
+          "sky"
+        ],
+        "urban_keywords": [
+          "architecture"
+        ]
+      }
+    },
+    {
+      "id": 33859598,
+      "url": "https://www.pexels.com/photo/aerial-view-of-dhaka-cityscape-with-canal-33859598/",
+      "src": {
+        "original": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg",
+        "large2x": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "large": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+        "medium": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&h=350",
+        "small": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&h=130",
+        "portrait": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+        "landscape": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "tiny": "https://images.pexels.com/photos/33859598/pexels-photo-33859598.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280"
+      },
+      "alt": "Aerial panorama of Dhaka city showcasing dense urban skyline and canal.",
+      "photographer": "Musaddek Sayek",
+      "avg_color": "#758499",
+      "is_nature_landscape": false,
+      "confidence": "low",
+      "signals": {
+        "alt_score": -0.33,
+        "color_score": 0.4,
+        "combined": -0.08,
+        "nature_keywords": [],
+        "urban_keywords": [
+          "city"
+        ]
+      }
+    },
+    {
+      "id": 34560931,
+      "url": "https://www.pexels.com/photo/serene-landscape-with-reflective-water-and-palm-trees-34560931/",
+      "src": {
+        "original": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg",
+        "large2x": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "large": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+        "medium": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&h=350",
+        "small": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&h=130",
+        "portrait": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+        "landscape": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "tiny": "https://images.pexels.com/photos/34560931/pexels-photo-34560931.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280"
+      },
+      "alt": "Peaceful scene of palm trees and architecture reflected in calm water.",
+      "photographer": "Ishtiak Ahamed",
+      "avg_color": "#73736B",
+      "is_nature_landscape": false,
+      "confidence": "low",
+      "signals": {
+        "alt_score": 0.0,
+        "color_score": -0.5,
+        "combined": -0.17,
+        "nature_keywords": [
+          "trees"
+        ],
+        "urban_keywords": [
+          "architecture"
+        ]
+      }
+    },
+    {
+      "id": 36641295,
+      "url": "https://www.pexels.com/photo/traditional-boats-on-buriganga-river-in-dhaka-36641295/",
+      "src": {
+        "original": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg",
+        "large2x": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "large": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+        "medium": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&h=350",
+        "small": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&h=130",
+        "portrait": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800",
+        "landscape": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200",
+        "tiny": "https://images.pexels.com/photos/36641295/pexels-photo-36641295.jpeg?auto=compress&cs=tinysrgb&dpr=1&fit=crop&h=200&w=280"
+      },
+      "alt": "Multiple traditional boats navigate the Buriganga River in Dhaka, showcasing local life and transportation.",
+      "photographer": "Julian Fernandez",
+      "avg_color": "#B0BBC1",
+      "is_nature_landscape": true,
+      "confidence": "low",
+      "signals": {
+        "alt_score": 0.33,
+        "color_score": -0.1,
+        "combined": 0.18,
+        "nature_keywords": [
+          "river"
+        ],
+        "urban_keywords": []
+      }
+    }
+  ]
+}
